@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ValuHouse: House Price Prediction using Machine Learning
 
 ValuHouse is an industry-level, end-to-end House Price Prediction project built in Python. It includes a comprehensive preprocessing and feature engineering pipeline, baseline comparison of multiple regression algorithms, hyperparameter tuning, model explanation using SHAP and Permutation Importance, and an interactive Streamlit web dashboard.
@@ -145,3 +146,6 @@ streamlit run app.py
 2. Clone the Hugging Face git repository.
 3. Copy all project files (except virtual environments and large cache files) into the cloned directory.
 4. Git push to the Hugging Face remote. The Space will build and deploy automatically.
+=======
+# house-price-prediction-model
+>>>>>>> 934741f0fffec6e1d654cc859614aeafebf27bf0
