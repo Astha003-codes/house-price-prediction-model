@@ -75,6 +75,16 @@ def evaluate_all_models(X_train, y_train, X_test, y_test, scaling_method="standa
         # Fit pipeline
         pipeline.fit(X_train, y_train)
         
+        # Save baseline pipelines for choice in the UI
+        if name == "Ridge Regression":
+            save_artifact(pipeline, "ridge_regression_pipeline.joblib")
+        elif name == "Random Forest":
+            save_artifact(pipeline, "random_forest_pipeline.joblib")
+        elif name == "XGBoost":
+            save_artifact(pipeline, "xgboost_pipeline.joblib")
+        elif name == "SVR":
+            save_artifact(pipeline, "svr_pipeline.joblib")
+            
         # Predict
         y_pred = pipeline.predict(X_test)
         

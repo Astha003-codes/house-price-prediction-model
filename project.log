@@ -278,3 +278,1082 @@ Model Comparison Results:
 2026-07-13 22:03:13,354 [INFO] Model loaded successfully.
 2026-07-13 22:03:13,371 [WARNING]  * Debugger is active!
 2026-07-13 22:03:13,375 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 01:04:35,269 [INFO] Generating synthetic house price dataset...
+2026-07-14 01:04:35,569 [INFO] Dataset generated and saved successfully to d:\ml model\house price pred\data\raw\house_prices.csv. Shape: (5050, 44)
+2026-07-14 01:04:41,799 [INFO] Loading raw data from d:\ml model\house price pred\data\raw\house_prices.csv
+2026-07-14 01:04:41,862 [INFO] Dataset loaded with shape: (5050, 44)
+2026-07-14 01:04:41,892 [INFO] Shape of dataset: (5050, 44)
+2026-07-14 01:04:41,892 [INFO] Number of duplicate rows: 49
+2026-07-14 01:04:41,892 [INFO] Columns with missing values: {'Age of House': 106, 'Distance to City Center': 94, 'Nearby Schools Rating': 108, 'Monthly HOA Fees': 99, 'Furnishing Status': 125, 'Condition': 102, 'Heating Type': 230, 'Cooling Type': 257}
+2026-07-14 01:04:41,892 [INFO] Starting data cleaning...
+2026-07-14 01:04:41,917 [INFO] Removed 49 duplicate rows. New shape: (5001, 44)
+2026-07-14 01:04:41,917 [INFO] Found 2 houses with invalid Area (<= 0). Setting them to NaN.
+2026-07-14 01:04:41,919 [INFO] Found 2 houses with invalid Age (< 0). Setting them to NaN.
+2026-07-14 01:04:41,921 [INFO] Detected 12 outliers in 'Price' using IQR. Bounds: [359540.98, 1947837.06]
+2026-07-14 01:04:41,923 [INFO] Dropping 12 outlier rows from 'Price'.
+2026-07-14 01:04:41,929 [INFO] Detected 17 outliers in 'Area (sq ft)' using IQR. Bounds: [100.25, 4290.25]
+2026-07-14 01:04:41,929 [INFO] Capping outliers in 'Area (sq ft)' to bounds.
+2026-07-14 01:04:41,929 [INFO] Splitting data into train (80%) and test (20%) sets.
+2026-07-14 01:04:42,024 [INFO] Saved train and test sets to data/processed/
+2026-07-14 01:04:42,024 [INFO] Data preprocessing completed successfully.
+2026-07-14 01:04:46,599 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:04:46,599 [INFO] Pipeline built successfully.
+2026-07-14 01:04:58,196 [INFO] Loaded processed splits successfully.
+2026-07-14 01:04:58,199 [INFO] Starting model training and evaluation loop...
+2026-07-14 01:04:58,199 [INFO] Training base model: Linear Regression
+2026-07-14 01:04:58,199 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:03,161 [INFO] Linear Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-14 01:05:03,161 [INFO] Training base model: Ridge Regression
+2026-07-14 01:05:03,161 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:07,525 [INFO] Ridge Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-14 01:05:07,527 [INFO] Training base model: Lasso Regression
+2026-07-14 01:05:07,527 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:12,290 [INFO] Lasso Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-14 01:05:12,290 [INFO] Training base model: ElasticNet
+2026-07-14 01:05:12,290 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:12,794 [INFO] ElasticNet -> R2: 0.7533 | CV Mean R2: 0.7522
+2026-07-14 01:05:12,794 [INFO] Training base model: Decision Tree
+2026-07-14 01:05:12,794 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:13,524 [INFO] Decision Tree -> R2: 0.6916 | CV Mean R2: 0.6860
+2026-07-14 01:05:13,525 [INFO] Training base model: Random Forest
+2026-07-14 01:05:13,525 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:21,690 [INFO] Random Forest -> R2: 0.8648 | CV Mean R2: 0.8626
+2026-07-14 01:05:21,690 [INFO] Training base model: Extra Trees
+2026-07-14 01:05:21,690 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:30,625 [INFO] Extra Trees -> R2: 0.8928 | CV Mean R2: 0.8858
+2026-07-14 01:05:30,625 [INFO] Training base model: Gradient Boosting
+2026-07-14 01:05:30,625 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:36,065 [INFO] Gradient Boosting -> R2: 0.9148 | CV Mean R2: 0.9173
+2026-07-14 01:05:36,065 [INFO] Training base model: AdaBoost
+2026-07-14 01:05:36,065 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:40,018 [INFO] AdaBoost -> R2: 0.7675 | CV Mean R2: 0.7782
+2026-07-14 01:05:40,018 [INFO] Training base model: XGBoost
+2026-07-14 01:05:40,019 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:42,978 [INFO] XGBoost -> R2: 0.9340 | CV Mean R2: 0.9236
+2026-07-14 01:05:42,978 [INFO] Training base model: SVR
+2026-07-14 01:05:42,979 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:50,455 [INFO] SVR -> R2: -0.0020 | CV Mean R2: -0.0013
+2026-07-14 01:05:50,456 [INFO] Training base model: K-Neighbors
+2026-07-14 01:05:50,457 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:53,945 [INFO] K-Neighbors -> R2: 0.6392 | CV Mean R2: 0.6466
+2026-07-14 01:05:53,945 [INFO] Training base model: LightGBM
+2026-07-14 01:05:53,945 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:05:57,904 [INFO] LightGBM -> R2: 0.9409 | CV Mean R2: 0.9406
+2026-07-14 01:05:57,923 [INFO] 
+Model Comparison Results:
+              MAE           MSE           RMSE        R2  Adjusted_R2              Model  CV_R2_Mean  CV_R2_Std
+0    28730.189293  1.282551e+09   35812.718903  0.983011     0.982529   Ridge Regression    0.982975   0.000524
+1    28716.895175  1.282692e+09   35814.689445  0.983009     0.982527   Lasso Regression    0.982994   0.000523
+2    28723.767239  1.283352e+09   35823.898394  0.983000     0.982518  Linear Regression    0.982983   0.000522
+3    53530.924349  4.457994e+09   66768.211417  0.940948     0.939274           LightGBM    0.940592   0.001796
+4    56092.492333  4.986192e+09   70612.975175  0.933952     0.932079            XGBoost    0.923576   0.004773
+5    65823.975680  6.433677e+09   80210.206311  0.914778     0.912362  Gradient Boosting    0.917316   0.004158
+6    71417.321561  8.092370e+09   89957.600000  0.892807     0.889768        Extra Trees    0.885831   0.002664
+7    80865.889563  1.020387e+10  101014.191101  0.864837     0.861005      Random Forest    0.862573   0.003305
+8   108387.016789  1.754868e+10  132471.422470  0.767546     0.760956           AdaBoost    0.778164   0.007501
+9   109609.879897  1.862707e+10  136481.022760  0.753261     0.746266         ElasticNet    0.752213   0.007671
+10  119908.216804  2.328530e+10  152595.232552  0.691557     0.682813      Decision Tree    0.686039   0.010572
+11  129644.813657  2.723778e+10  165038.727977  0.639202     0.628973        K-Neighbors    0.646632   0.008141
+12  222707.599359  7.564343e+10  275033.515794 -0.001991    -0.030398                SVR   -0.001342   0.001434
+2026-07-14 01:05:57,960 [INFO] Best base model selected for tuning: Ridge Regression
+2026-07-14 01:05:57,962 [INFO] Performing hyperparameter tuning for XGBoost...
+2026-07-14 01:05:57,962 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 01:06:27,555 [INFO] Hyperparameter tuning completed. Best R2 score: 0.9551
+2026-07-14 01:06:27,556 [INFO] Best parameters: {'model__subsample': 0.6, 'model__n_estimators': 200, 'model__max_depth': 3, 'model__learning_rate': 0.1, 'model__colsample_bytree': 0.6}
+2026-07-14 01:06:31,191 [INFO] Saved residual plot to d:\ml model\house price pred\data\reports\residuals_plot.png
+2026-07-14 01:06:32,404 [INFO] Saved predictions vs actual plot to d:\ml model\house price pred\data\reports\predictions_vs_actual.png
+2026-07-14 01:06:34,143 [INFO] Saved feature importance plot to d:\ml model\house price pred\data\reports\feature_importance.png
+2026-07-14 01:06:34,194 [INFO] Calculating permutation importance (this might take a few moments)...
+2026-07-14 01:06:40,929 [INFO] Saved permutation importance plot to d:\ml model\house price pred\data\reports\permutation_importance.png
+2026-07-14 01:06:40,955 [INFO] Generating learning curve...
+2026-07-14 01:06:44,599 [INFO] Saved learning curve plot to d:\ml model\house price pred\data\reports\learning_curve.png
+2026-07-14 01:06:44,634 [INFO] Saved artifact to d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 01:06:44,634 [INFO] Training pipeline completed successfully. Best model pipeline saved.
+2026-07-14 01:06:44,642 [INFO] Final Tuned XGBoost Test Metrics:
+2026-07-14 01:06:44,642 [INFO]   MAE: 48243.0801
+2026-07-14 01:06:44,642 [INFO]   MSE: 3612612585.1568
+2026-07-14 01:06:44,642 [INFO]   RMSE: 60105.0130
+2026-07-14 01:06:44,642 [INFO]   R2: 0.9521
+2026-07-14 01:06:44,642 [INFO]   Adjusted_R2: 0.9500
+2026-07-14 11:57:22,054 [INFO] Loading raw data from d:\ml model\house price pred\data\raw\house_prices.csv
+2026-07-14 11:57:22,119 [INFO] Dataset loaded with shape: (5050, 44)
+2026-07-14 11:57:22,136 [INFO] Shape of dataset: (5050, 44)
+2026-07-14 11:57:22,136 [INFO] Number of duplicate rows: 49
+2026-07-14 11:57:22,136 [INFO] Columns with missing values: {'Age of House': 106, 'Distance to City Center': 94, 'Nearby Schools Rating': 108, 'Monthly HOA Fees': 99, 'Furnishing Status': 125, 'Condition': 102, 'Heating Type': 230, 'Cooling Type': 257}
+2026-07-14 11:57:22,136 [INFO] Starting data cleaning...
+2026-07-14 11:57:22,165 [INFO] Removed 49 duplicate rows. New shape: (5001, 44)
+2026-07-14 11:57:22,165 [INFO] Found 2 houses with invalid Area (<= 0). Setting them to NaN.
+2026-07-14 11:57:22,165 [INFO] Found 2 houses with invalid Age (< 0). Setting them to NaN.
+2026-07-14 11:57:22,171 [INFO] Detected 12 outliers in 'Price' using IQR. Bounds: [359540.98, 1947837.06]
+2026-07-14 11:57:22,171 [INFO] Dropping 12 outlier rows from 'Price'.
+2026-07-14 11:57:22,178 [INFO] Detected 17 outliers in 'Area (sq ft)' using IQR. Bounds: [100.25, 4290.25]
+2026-07-14 11:57:22,178 [INFO] Capping outliers in 'Area (sq ft)' to bounds.
+2026-07-14 11:57:22,181 [INFO] Splitting data into train (80%) and test (20%) sets.
+2026-07-14 11:57:22,275 [INFO] Saved train and test sets to data/processed/
+2026-07-14 11:57:22,275 [INFO] Data preprocessing completed successfully.
+2026-07-14 11:57:32,903 [INFO] Loading trained model...
+2026-07-14 11:57:35,347 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 11:57:35,347 [INFO] Model loaded successfully.
+2026-07-14 11:57:35,412 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-14 11:57:35,412 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-14 11:57:35,436 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 11:57:36,366 [INFO] Loading trained model...
+2026-07-14 11:57:38,194 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 11:57:38,196 [INFO] Model loaded successfully.
+2026-07-14 11:57:38,227 [WARNING]  * Debugger is active!
+2026-07-14 11:57:38,234 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 11:58:26,875 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\shap\\__init__.py', reloading
+2026-07-14 11:58:27,207 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 11:58:32,539 [INFO] Loading trained model...
+2026-07-14 11:58:45,078 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 11:58:45,079 [INFO] Model loaded successfully.
+2026-07-14 11:58:45,097 [WARNING]  * Debugger is active!
+2026-07-14 11:58:45,104 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 12:02:13,837 [INFO] Generating synthetic house price dataset...
+2026-07-14 12:02:14,135 [INFO] Dataset generated and saved successfully to d:\ml model\house price pred\data\raw\house_prices.csv. Shape: (5050, 44)
+2026-07-14 12:02:22,473 [INFO] Loading raw data from d:\ml model\house price pred\data\raw\house_prices.csv
+2026-07-14 12:02:22,533 [INFO] Dataset loaded with shape: (5050, 44)
+2026-07-14 12:02:22,544 [INFO] Shape of dataset: (5050, 44)
+2026-07-14 12:02:22,546 [INFO] Number of duplicate rows: 49
+2026-07-14 12:02:22,546 [INFO] Columns with missing values: {'Age of House': 106, 'Distance to City Center': 94, 'Nearby Schools Rating': 108, 'Monthly HOA Fees': 99, 'Furnishing Status': 125, 'Condition': 102, 'Heating Type': 230, 'Cooling Type': 257}
+2026-07-14 12:02:22,546 [INFO] Starting data cleaning...
+2026-07-14 12:02:22,566 [INFO] Removed 49 duplicate rows. New shape: (5001, 44)
+2026-07-14 12:02:22,572 [INFO] Found 2 houses with invalid Area (<= 0). Setting them to NaN.
+2026-07-14 12:02:22,573 [INFO] Found 2 houses with invalid Age (< 0). Setting them to NaN.
+2026-07-14 12:02:22,582 [INFO] Detected 12 outliers in 'Price' using IQR. Bounds: [359540.98, 1947837.06]
+2026-07-14 12:02:22,582 [INFO] Dropping 12 outlier rows from 'Price'.
+2026-07-14 12:02:22,589 [INFO] Detected 17 outliers in 'Area (sq ft)' using IQR. Bounds: [100.25, 4290.25]
+2026-07-14 12:02:22,590 [INFO] Capping outliers in 'Area (sq ft)' to bounds.
+2026-07-14 12:02:22,590 [INFO] Splitting data into train (80%) and test (20%) sets.
+2026-07-14 12:02:22,673 [INFO] Saved train and test sets to data/processed/
+2026-07-14 12:02:22,673 [INFO] Data preprocessing completed successfully.
+2026-07-14 12:02:41,826 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:02:41,826 [INFO] Pipeline built successfully.
+2026-07-14 12:02:51,361 [INFO] Loaded processed splits successfully.
+2026-07-14 12:02:51,361 [INFO] Starting model training and evaluation loop...
+2026-07-14 12:02:51,361 [INFO] Training base model: Linear Regression
+2026-07-14 12:02:51,361 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:02:55,888 [INFO] Linear Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-14 12:02:55,888 [INFO] Training base model: Ridge Regression
+2026-07-14 12:02:55,888 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:02:59,788 [INFO] Ridge Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-14 12:02:59,788 [INFO] Training base model: Lasso Regression
+2026-07-14 12:02:59,788 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:03,975 [INFO] Lasso Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-14 12:03:03,975 [INFO] Training base model: ElasticNet
+2026-07-14 12:03:03,975 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:04,563 [INFO] ElasticNet -> R2: 0.7533 | CV Mean R2: 0.7522
+2026-07-14 12:03:04,563 [INFO] Training base model: Decision Tree
+2026-07-14 12:03:04,563 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:05,464 [INFO] Decision Tree -> R2: 0.6916 | CV Mean R2: 0.6860
+2026-07-14 12:03:05,464 [INFO] Training base model: Random Forest
+2026-07-14 12:03:05,464 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:13,855 [INFO] Random Forest -> R2: 0.8648 | CV Mean R2: 0.8626
+2026-07-14 12:03:13,855 [INFO] Training base model: Extra Trees
+2026-07-14 12:03:13,855 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:23,279 [INFO] Extra Trees -> R2: 0.8928 | CV Mean R2: 0.8858
+2026-07-14 12:03:23,279 [INFO] Training base model: Gradient Boosting
+2026-07-14 12:03:23,279 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:30,113 [INFO] Gradient Boosting -> R2: 0.9148 | CV Mean R2: 0.9173
+2026-07-14 12:03:30,113 [INFO] Training base model: AdaBoost
+2026-07-14 12:03:30,113 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:33,106 [INFO] AdaBoost -> R2: 0.7675 | CV Mean R2: 0.7782
+2026-07-14 12:03:33,106 [INFO] Training base model: XGBoost
+2026-07-14 12:03:33,107 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:34,785 [INFO] XGBoost -> R2: 0.9340 | CV Mean R2: 0.9236
+2026-07-14 12:03:34,785 [INFO] Training base model: SVR
+2026-07-14 12:03:34,785 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:38,350 [INFO] SVR -> R2: -0.0020 | CV Mean R2: -0.0013
+2026-07-14 12:03:38,350 [INFO] Training base model: K-Neighbors
+2026-07-14 12:03:38,350 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:40,703 [INFO] K-Neighbors -> R2: 0.6392 | CV Mean R2: 0.6466
+2026-07-14 12:03:40,703 [INFO] Training base model: LightGBM
+2026-07-14 12:03:40,703 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:03:42,973 [INFO] LightGBM -> R2: 0.9409 | CV Mean R2: 0.9406
+2026-07-14 12:03:42,993 [INFO] 
+Model Comparison Results:
+              MAE           MSE           RMSE        R2  Adjusted_R2              Model  CV_R2_Mean  CV_R2_Std
+0    28730.189293  1.282551e+09   35812.718903  0.983011     0.982529   Ridge Regression    0.982975   0.000524
+1    28716.895175  1.282692e+09   35814.689445  0.983009     0.982527   Lasso Regression    0.982994   0.000523
+2    28723.767239  1.283352e+09   35823.898394  0.983000     0.982518  Linear Regression    0.982983   0.000522
+3    53530.924349  4.457994e+09   66768.211417  0.940948     0.939274           LightGBM    0.940592   0.001796
+4    56092.492333  4.986192e+09   70612.975175  0.933952     0.932079            XGBoost    0.923576   0.004773
+5    65823.975680  6.433677e+09   80210.206311  0.914778     0.912362  Gradient Boosting    0.917316   0.004158
+6    71417.321561  8.092370e+09   89957.600000  0.892807     0.889768        Extra Trees    0.885831   0.002664
+7    80865.889563  1.020387e+10  101014.191101  0.864837     0.861005      Random Forest    0.862573   0.003305
+8   108387.016789  1.754868e+10  132471.422470  0.767546     0.760956           AdaBoost    0.778164   0.007501
+9   109609.879897  1.862707e+10  136481.022760  0.753261     0.746266         ElasticNet    0.752213   0.007671
+10  119908.216804  2.328530e+10  152595.232552  0.691557     0.682813      Decision Tree    0.686039   0.010572
+11  129644.813657  2.723778e+10  165038.727977  0.639202     0.628973        K-Neighbors    0.646632   0.008141
+12  222707.599359  7.564343e+10  275033.515794 -0.001991    -0.030398                SVR   -0.001342   0.001434
+2026-07-14 12:03:43,020 [INFO] Best base model selected for tuning: Ridge Regression
+2026-07-14 12:03:43,022 [INFO] Performing hyperparameter tuning for XGBoost...
+2026-07-14 12:03:43,022 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 12:04:11,709 [INFO] Hyperparameter tuning completed. Best R2 score: 0.9551
+2026-07-14 12:04:11,711 [INFO] Best parameters: {'model__subsample': 0.6, 'model__n_estimators': 200, 'model__max_depth': 3, 'model__learning_rate': 0.1, 'model__colsample_bytree': 0.6}
+2026-07-14 12:04:13,811 [INFO] Saved residual plot to d:\ml model\house price pred\data\reports\residuals_plot.png
+2026-07-14 12:04:14,205 [INFO] Saved predictions vs actual plot to d:\ml model\house price pred\data\reports\predictions_vs_actual.png
+2026-07-14 12:04:14,700 [INFO] Saved feature importance plot to d:\ml model\house price pred\data\reports\feature_importance.png
+2026-07-14 12:04:14,721 [INFO] Calculating permutation importance (this might take a few moments)...
+2026-07-14 12:04:18,542 [INFO] Saved permutation importance plot to d:\ml model\house price pred\data\reports\permutation_importance.png
+2026-07-14 12:04:18,551 [INFO] Generating learning curve...
+2026-07-14 12:04:20,319 [INFO] Saved learning curve plot to d:\ml model\house price pred\data\reports\learning_curve.png
+2026-07-14 12:04:20,349 [INFO] Saved artifact to d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 12:04:20,349 [INFO] Training pipeline completed successfully. Best model pipeline saved.
+2026-07-14 12:04:20,349 [INFO] Final Tuned XGBoost Test Metrics:
+2026-07-14 12:04:20,351 [INFO]   MAE: 48243.0801
+2026-07-14 12:04:20,351 [INFO]   MSE: 3612612585.1568
+2026-07-14 12:04:20,351 [INFO]   RMSE: 60105.0130
+2026-07-14 12:04:20,351 [INFO]   R2: 0.9521
+2026-07-14 12:04:20,351 [INFO]   Adjusted_R2: 0.9500
+2026-07-14 12:09:05,752 [INFO] Loading trained model...
+2026-07-14 12:09:06,820 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 12:09:06,820 [INFO] Model loaded successfully.
+2026-07-14 12:09:06,843 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-14 12:09:06,845 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-14 12:09:06,861 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 12:09:07,621 [INFO] Loading trained model...
+2026-07-14 12:09:08,587 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 12:09:08,589 [INFO] Model loaded successfully.
+2026-07-14 12:09:08,604 [WARNING]  * Debugger is active!
+2026-07-14 12:09:08,608 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 12:11:15,534 [INFO] 127.0.0.1 - - [14/Jul/2026 12:11:15] "GET / HTTP/1.1" 200 -
+2026-07-14 12:11:15,906 [INFO] 127.0.0.1 - - [14/Jul/2026 12:11:15] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-14 12:12:36,863 [INFO] 127.0.0.1 - - [14/Jul/2026 12:12:36] "POST /predict HTTP/1.1" 200 -
+2026-07-14 12:16:30,870 [INFO] 127.0.0.1 - - [14/Jul/2026 12:16:30] "GET / HTTP/1.1" 200 -
+2026-07-14 12:17:18,170 [INFO] 127.0.0.1 - - [14/Jul/2026 12:17:18] "[31m[1mGET /predict HTTP/1.1[0m" 405 -
+2026-07-14 12:17:53,328 [INFO] 127.0.0.1 - - [14/Jul/2026 12:17:53] "GET / HTTP/1.1" 200 -
+2026-07-14 12:18:53,380 [INFO] 127.0.0.1 - - [14/Jul/2026 12:18:53] "POST /predict HTTP/1.1" 200 -
+2026-07-14 15:54:30,145 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\_typing\\__init__.py', reloading
+2026-07-14 15:54:30,757 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 15:54:36,394 [INFO] Loading trained model...
+2026-07-14 15:54:40,191 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 15:54:40,191 [INFO] Model loaded successfully.
+2026-07-14 15:54:40,222 [WARNING]  * Debugger is active!
+2026-07-14 15:54:40,236 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 15:54:40,390 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numba\\core\\types\\iterators.py', reloading
+2026-07-14 15:54:40,855 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 15:54:41,856 [INFO] Loading trained model...
+2026-07-14 15:54:43,036 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 15:54:43,036 [INFO] Model loaded successfully.
+2026-07-14 15:54:43,052 [WARNING]  * Debugger is active!
+2026-07-14 15:54:43,058 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 22:24:40,409 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\_typing\\__init__.py', reloading
+2026-07-14 22:24:41,007 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 22:24:42,348 [INFO] Loading trained model...
+2026-07-14 22:24:43,608 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 22:24:43,608 [INFO] Model loaded successfully.
+2026-07-14 22:24:43,624 [WARNING]  * Debugger is active!
+2026-07-14 22:24:43,629 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 22:24:43,775 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\matplotlib\\backends\\__init__.py', reloading
+2026-07-14 22:24:43,993 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 22:24:45,282 [INFO] Loading trained model...
+2026-07-14 22:24:47,568 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 22:24:47,568 [INFO] Model loaded successfully.
+2026-07-14 22:24:47,604 [WARNING]  * Debugger is active!
+2026-07-14 22:24:47,609 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 22:28:15,477 [INFO]  * Detected change in 'd:\\ml model\\house price pred\\app_flask.py', reloading
+2026-07-14 22:28:15,833 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 22:28:16,945 [INFO] Loading trained model...
+2026-07-14 22:28:18,022 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 22:28:18,024 [INFO] Model loaded successfully.
+2026-07-14 22:28:18,038 [WARNING]  * Debugger is active!
+2026-07-14 22:28:18,042 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 22:29:25,914 [INFO]  * Detected change in 'd:\\ml model\\house price pred\\src\\predict.py', reloading
+2026-07-14 22:29:26,311 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 22:29:27,058 [INFO] Loading trained model...
+2026-07-14 22:29:28,122 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 22:29:28,124 [INFO] Model loaded successfully.
+2026-07-14 22:29:28,135 [WARNING]  * Debugger is active!
+2026-07-14 22:29:28,139 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 22:29:29,818 [INFO]  * Detected change in 'd:\\ml model\\house price pred\\src\\predict.py', reloading
+2026-07-14 22:29:29,819 [INFO]  * Detected change in 'd:\\ml model\\house price pred\\src\\predict.py', reloading
+2026-07-14 22:29:30,269 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 22:29:31,228 [INFO] Loading trained model...
+2026-07-14 22:29:32,282 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 22:29:32,282 [INFO] Model loaded successfully.
+2026-07-14 22:29:32,295 [WARNING]  * Debugger is active!
+2026-07-14 22:29:32,300 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 22:30:03,800 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-14 22:30:03,800 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-14 22:30:03,811 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 22:30:04,777 [WARNING]  * Debugger is active!
+2026-07-14 22:30:04,781 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 22:34:12,202 [INFO] 127.0.0.1 - - [14/Jul/2026 22:34:12] "POST /predict HTTP/1.1" 200 -
+2026-07-14 22:34:19,811 [INFO] 127.0.0.1 - - [14/Jul/2026 22:34:19] "POST /predict HTTP/1.1" 200 -
+2026-07-14 22:37:30,313 [INFO]  * Detected change in 'd:\\ml model\\house price pred\\src\\create_notebook.py', reloading
+2026-07-14 22:37:30,518 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 22:37:31,365 [INFO] Loading trained model...
+2026-07-14 22:37:32,953 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 22:37:32,953 [INFO] Model loaded successfully.
+2026-07-14 22:37:32,968 [WARNING]  * Debugger is active!
+2026-07-14 22:37:32,972 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 22:38:12,076 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\flask\\json\\__init__.py', reloading
+2026-07-14 22:38:12,319 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 22:38:13,166 [INFO] Loading trained model...
+2026-07-14 22:38:14,329 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 22:38:14,331 [INFO] Model loaded successfully.
+2026-07-14 22:38:14,347 [WARNING]  * Debugger is active!
+2026-07-14 22:38:14,353 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 22:38:33,308 [INFO]  * Detected change in 'd:\\ml model\\house price pred\\flask.py', reloading
+2026-07-14 22:38:33,624 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 22:47:24,278 [INFO] Generating synthetic house price dataset...
+2026-07-14 22:47:24,561 [INFO] Dataset generated and saved successfully to d:\ml model\house price pred\data\raw\house_prices.csv. Shape: (5050, 44)
+2026-07-14 22:47:29,258 [INFO] Loading raw data from d:\ml model\house price pred\data\raw\house_prices.csv
+2026-07-14 22:47:29,319 [INFO] Dataset loaded with shape: (5050, 44)
+2026-07-14 22:47:29,355 [INFO] Shape of dataset: (5050, 44)
+2026-07-14 22:47:29,355 [INFO] Number of duplicate rows: 49
+2026-07-14 22:47:29,355 [INFO] Columns with missing values: {'Age of House': 106, 'Distance to City Center': 94, 'Nearby Schools Rating': 108, 'Monthly HOA Fees': 99, 'Furnishing Status': 125, 'Condition': 102, 'Heating Type': 230, 'Cooling Type': 257}
+2026-07-14 22:47:29,355 [INFO] Starting data cleaning...
+2026-07-14 22:47:29,380 [INFO] Removed 49 duplicate rows. New shape: (5001, 44)
+2026-07-14 22:47:29,380 [INFO] Found 2 houses with invalid Area (<= 0). Setting them to NaN.
+2026-07-14 22:47:29,380 [INFO] Found 2 houses with invalid Age (< 0). Setting them to NaN.
+2026-07-14 22:47:29,387 [INFO] Detected 12 outliers in 'Price' using IQR. Bounds: [359540.98, 1947837.06]
+2026-07-14 22:47:29,387 [INFO] Dropping 12 outlier rows from 'Price'.
+2026-07-14 22:47:29,396 [INFO] Detected 17 outliers in 'Area (sq ft)' using IQR. Bounds: [100.25, 4290.25]
+2026-07-14 22:47:29,396 [INFO] Capping outliers in 'Area (sq ft)' to bounds.
+2026-07-14 22:47:29,397 [INFO] Splitting data into train (80%) and test (20%) sets.
+2026-07-14 22:47:29,489 [INFO] Saved train and test sets to data/processed/
+2026-07-14 22:47:29,489 [INFO] Data preprocessing completed successfully.
+2026-07-14 22:47:45,366 [INFO] Loaded processed splits successfully.
+2026-07-14 22:47:45,366 [INFO] Starting model training and evaluation loop...
+2026-07-14 22:47:45,366 [INFO] Training base model: Linear Regression
+2026-07-14 22:47:45,366 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:47:50,868 [INFO] Linear Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-14 22:47:50,868 [INFO] Training base model: Ridge Regression
+2026-07-14 22:47:50,868 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:47:55,574 [INFO] Ridge Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-14 22:47:55,574 [INFO] Training base model: Lasso Regression
+2026-07-14 22:47:55,574 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:00,305 [INFO] Lasso Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-14 22:48:00,305 [INFO] Training base model: ElasticNet
+2026-07-14 22:48:00,305 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:00,921 [INFO] ElasticNet -> R2: 0.7533 | CV Mean R2: 0.7522
+2026-07-14 22:48:00,921 [INFO] Training base model: Decision Tree
+2026-07-14 22:48:00,921 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:01,842 [INFO] Decision Tree -> R2: 0.6916 | CV Mean R2: 0.6860
+2026-07-14 22:48:01,842 [INFO] Training base model: Random Forest
+2026-07-14 22:48:01,842 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:11,248 [INFO] Random Forest -> R2: 0.8648 | CV Mean R2: 0.8626
+2026-07-14 22:48:11,248 [INFO] Training base model: Extra Trees
+2026-07-14 22:48:11,248 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:22,148 [INFO] Extra Trees -> R2: 0.8928 | CV Mean R2: 0.8858
+2026-07-14 22:48:22,148 [INFO] Training base model: Gradient Boosting
+2026-07-14 22:48:22,148 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:28,975 [INFO] Gradient Boosting -> R2: 0.9148 | CV Mean R2: 0.9173
+2026-07-14 22:48:28,975 [INFO] Training base model: AdaBoost
+2026-07-14 22:48:28,975 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:32,407 [INFO] AdaBoost -> R2: 0.7675 | CV Mean R2: 0.7782
+2026-07-14 22:48:32,407 [INFO] Training base model: XGBoost
+2026-07-14 22:48:32,407 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:35,251 [INFO] XGBoost -> R2: 0.9340 | CV Mean R2: 0.9236
+2026-07-14 22:48:35,251 [INFO] Training base model: SVR
+2026-07-14 22:48:35,251 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:41,161 [INFO] SVR -> R2: -0.0020 | CV Mean R2: -0.0013
+2026-07-14 22:48:41,163 [INFO] Training base model: K-Neighbors
+2026-07-14 22:48:41,163 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:45,704 [INFO] K-Neighbors -> R2: 0.6392 | CV Mean R2: 0.6466
+2026-07-14 22:48:45,704 [INFO] Training base model: LightGBM
+2026-07-14 22:48:45,704 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:48:51,517 [INFO] LightGBM -> R2: 0.9409 | CV Mean R2: 0.9406
+2026-07-14 22:48:51,543 [INFO] 
+Model Comparison Results:
+              MAE           MSE           RMSE        R2  Adjusted_R2              Model  CV_R2_Mean  CV_R2_Std
+0    28730.189293  1.282551e+09   35812.718903  0.983011     0.982529   Ridge Regression    0.982975   0.000524
+1    28716.895175  1.282692e+09   35814.689445  0.983009     0.982527   Lasso Regression    0.982994   0.000523
+2    28723.767239  1.283352e+09   35823.898394  0.983000     0.982518  Linear Regression    0.982983   0.000522
+3    53530.924349  4.457994e+09   66768.211417  0.940948     0.939274           LightGBM    0.940592   0.001796
+4    56092.492333  4.986192e+09   70612.975175  0.933952     0.932079            XGBoost    0.923576   0.004773
+5    65823.975680  6.433677e+09   80210.206311  0.914778     0.912362  Gradient Boosting    0.917316   0.004158
+6    71417.321561  8.092370e+09   89957.600000  0.892807     0.889768        Extra Trees    0.885831   0.002664
+7    80865.889563  1.020387e+10  101014.191101  0.864837     0.861005      Random Forest    0.862573   0.003305
+8   108387.016789  1.754868e+10  132471.422470  0.767546     0.760956           AdaBoost    0.778164   0.007501
+9   109609.879897  1.862707e+10  136481.022760  0.753261     0.746266         ElasticNet    0.752213   0.007671
+10  119908.216804  2.328530e+10  152595.232552  0.691557     0.682813      Decision Tree    0.686039   0.010572
+11  129644.813657  2.723778e+10  165038.727977  0.639202     0.628973        K-Neighbors    0.646632   0.008141
+12  222707.599359  7.564343e+10  275033.515794 -0.001991    -0.030398                SVR   -0.001342   0.001434
+2026-07-14 22:48:51,581 [INFO] Best base model selected for tuning: Ridge Regression
+2026-07-14 22:48:51,581 [INFO] Performing hyperparameter tuning for XGBoost...
+2026-07-14 22:48:51,582 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-14 22:49:37,135 [INFO] Hyperparameter tuning completed. Best R2 score: 0.9551
+2026-07-14 22:49:37,135 [INFO] Best parameters: {'model__subsample': 0.6, 'model__n_estimators': 200, 'model__max_depth': 3, 'model__learning_rate': 0.1, 'model__colsample_bytree': 0.6}
+2026-07-14 22:49:40,283 [INFO] Saved residual plot to d:\ml model\house price pred\data\reports\residuals_plot.png
+2026-07-14 22:49:41,544 [INFO] Saved predictions vs actual plot to d:\ml model\house price pred\data\reports\predictions_vs_actual.png
+2026-07-14 22:49:43,331 [INFO] Saved feature importance plot to d:\ml model\house price pred\data\reports\feature_importance.png
+2026-07-14 22:49:43,361 [INFO] Calculating permutation importance (this might take a few moments)...
+2026-07-14 22:49:50,088 [INFO] Saved permutation importance plot to d:\ml model\house price pred\data\reports\permutation_importance.png
+2026-07-14 22:49:50,114 [INFO] Generating learning curve...
+2026-07-14 22:49:54,005 [INFO] Saved learning curve plot to d:\ml model\house price pred\data\reports\learning_curve.png
+2026-07-14 22:49:54,065 [INFO] Saved artifact to d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-14 22:49:54,065 [INFO] Training pipeline completed successfully. Best model pipeline saved.
+2026-07-14 22:49:54,065 [INFO] Final Tuned XGBoost Test Metrics:
+2026-07-14 22:49:54,065 [INFO]   MAE: 48243.0801
+2026-07-14 22:49:54,065 [INFO]   MSE: 3612612585.1568
+2026-07-14 22:49:54,065 [INFO]   RMSE: 60105.0130
+2026-07-14 22:49:54,074 [INFO]   R2: 0.9521
+2026-07-14 22:49:54,074 [INFO]   Adjusted_R2: 0.9500
+2026-07-14 23:46:31,492 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-14 23:46:31,492 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-14 23:46:31,517 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-14 23:46:32,379 [WARNING]  * Debugger is active!
+2026-07-14 23:46:32,379 [INFO]  * Debugger PIN: 552-471-575
+2026-07-14 23:46:56,198 [INFO] 127.0.0.1 - - [14/Jul/2026 23:46:56] "GET / HTTP/1.1" 200 -
+2026-07-14 23:46:56,224 [INFO] 127.0.0.1 - - [14/Jul/2026 23:46:56] "[33mGET /static/app.js HTTP/1.1[0m" 404 -
+2026-07-14 23:46:56,407 [INFO] 127.0.0.1 - - [14/Jul/2026 23:46:56] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-14 23:47:44,196 [ERROR] Inference error in API endpoint: 415 Unsupported Media Type: Did not attempt to load JSON data because the request Content-Type was not 'application/json'.
+2026-07-14 23:47:44,199 [INFO] 127.0.0.1 - - [14/Jul/2026 23:47:44] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-14 23:53:10,602 [INFO] 127.0.0.1 - - [14/Jul/2026 23:53:10] "GET / HTTP/1.1" 200 -
+2026-07-14 23:53:10,631 [INFO] 127.0.0.1 - - [14/Jul/2026 23:53:10] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-14 23:53:10,631 [INFO] 127.0.0.1 - - [14/Jul/2026 23:53:10] "[33mGET /static/app.js HTTP/1.1[0m" 404 -
+2026-07-14 23:53:34,938 [INFO] 127.0.0.1 - - [14/Jul/2026 23:53:34] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=3100&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+AC&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-14 23:53:34,981 [INFO] 127.0.0.1 - - [14/Jul/2026 23:53:34] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-14 23:53:34,986 [INFO] 127.0.0.1 - - [14/Jul/2026 23:53:34] "[33mGET /static/app.js HTTP/1.1[0m" 404 -
+2026-07-14 23:53:46,893 [INFO] 127.0.0.1 - - [14/Jul/2026 23:53:46] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=3100&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+AC&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-14 23:53:46,936 [INFO] 127.0.0.1 - - [14/Jul/2026 23:53:46] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-14 23:53:46,938 [INFO] 127.0.0.1 - - [14/Jul/2026 23:53:46] "[33mGET /static/app.js HTTP/1.1[0m" 404 -
+2026-07-14 23:54:29,763 [INFO] 127.0.0.1 - - [14/Jul/2026 23:54:29] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=1600&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+AC&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-14 23:54:29,799 [INFO] 127.0.0.1 - - [14/Jul/2026 23:54:29] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-14 23:54:29,799 [INFO] 127.0.0.1 - - [14/Jul/2026 23:54:29] "[33mGET /static/app.js HTTP/1.1[0m" 404 -
+2026-07-14 23:59:53,220 [INFO] 127.0.0.1 - - [14/Jul/2026 23:59:53] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=1600&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+AC&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-14 23:59:53,256 [INFO] 127.0.0.1 - - [14/Jul/2026 23:59:53] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-14 23:59:53,256 [INFO] 127.0.0.1 - - [14/Jul/2026 23:59:53] "[33mGET /static/app.js HTTP/1.1[0m" 404 -
+2026-07-15 00:01:27,970 [INFO] 127.0.0.1 - - [15/Jul/2026 00:01:27] "GET / HTTP/1.1" 200 -
+2026-07-15 00:01:27,984 [INFO] 127.0.0.1 - - [15/Jul/2026 00:01:27] "[33mGET /static/app.js HTTP/1.1[0m" 404 -
+2026-07-15 00:01:27,984 [INFO] 127.0.0.1 - - [15/Jul/2026 00:01:27] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 00:01:56,260 [INFO] 127.0.0.1 - - [15/Jul/2026 00:01:56] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 00:01:56,296 [INFO] 127.0.0.1 - - [15/Jul/2026 00:01:56] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-07-15 00:06:54,968 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-15 00:06:54,968 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-15 00:06:54,977 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 00:06:55,748 [WARNING]  * Debugger is active!
+2026-07-15 00:06:55,757 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 00:07:04,669 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-15 00:07:04,669 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-15 00:07:04,685 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 00:07:05,343 [WARNING]  * Debugger is active!
+2026-07-15 00:07:05,348 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 00:07:31,398 [INFO] 127.0.0.1 - - [15/Jul/2026 00:07:31] "GET / HTTP/1.1" 200 -
+2026-07-15 00:07:31,656 [INFO] 127.0.0.1 - - [15/Jul/2026 00:07:31] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 00:07:31,688 [INFO] 127.0.0.1 - - [15/Jul/2026 00:07:31] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-15 00:07:35,542 [INFO] 127.0.0.1 - - [15/Jul/2026 00:07:35] "GET / HTTP/1.1" 200 -
+2026-07-15 00:07:35,575 [INFO] 127.0.0.1 - - [15/Jul/2026 00:07:35] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-15 00:07:35,584 [INFO] 127.0.0.1 - - [15/Jul/2026 00:07:35] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-15 00:07:35,810 [INFO] 127.0.0.1 - - [15/Jul/2026 00:07:35] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-15 00:07:53,497 [INFO] 127.0.0.1 - - [15/Jul/2026 00:07:53] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 00:07:53,561 [INFO] 127.0.0.1 - - [15/Jul/2026 00:07:53] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-07-15 00:08:07,352 [INFO] 127.0.0.1 - - [15/Jul/2026 00:08:07] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-15 00:08:35,411 [INFO] 127.0.0.1 - - [15/Jul/2026 00:08:35] "GET / HTTP/1.1" 200 -
+2026-07-15 00:08:35,459 [INFO] 127.0.0.1 - - [15/Jul/2026 00:08:35] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-15 00:08:35,461 [INFO] 127.0.0.1 - - [15/Jul/2026 00:08:35] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-15 00:08:35,590 [INFO] 127.0.0.1 - - [15/Jul/2026 00:08:35] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-15 00:08:42,750 [INFO] 127.0.0.1 - - [15/Jul/2026 00:08:42] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 00:08:42,800 [INFO] 127.0.0.1 - - [15/Jul/2026 00:08:42] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-07-15 00:19:59,066 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\main.py', reloading
+2026-07-15 00:19:59,268 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 00:20:00,330 [WARNING]  * Debugger is active!
+2026-07-15 00:20:00,330 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 00:30:54,731 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\main.py', reloading
+2026-07-15 00:30:54,857 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 00:30:55,731 [INFO] Loading trained model...
+2026-07-15 00:30:57,419 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 00:30:57,419 [INFO] Model loaded successfully.
+2026-07-15 00:30:57,434 [WARNING]  * Debugger is active!
+2026-07-15 00:30:57,437 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 00:31:13,961 [INFO] Loading trained model...
+2026-07-15 00:31:14,980 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 00:31:14,980 [INFO] Model loaded successfully.
+2026-07-15 00:31:15,003 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-15 00:31:15,003 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-15 00:31:15,019 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 00:31:15,723 [INFO] Loading trained model...
+2026-07-15 00:31:16,664 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 00:31:16,664 [INFO] Model loaded successfully.
+2026-07-15 00:31:16,675 [WARNING]  * Debugger is active!
+2026-07-15 00:31:16,680 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 00:31:26,622 [INFO] Loading trained model...
+2026-07-15 00:31:27,542 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 00:31:27,542 [INFO] Model loaded successfully.
+2026-07-15 00:31:27,571 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-15 00:31:27,573 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-15 00:31:27,587 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 00:31:28,269 [INFO] Loading trained model...
+2026-07-15 00:31:29,174 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 00:31:29,174 [INFO] Model loaded successfully.
+2026-07-15 00:31:29,187 [WARNING]  * Debugger is active!
+2026-07-15 00:31:29,191 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 00:33:26,943 [INFO] Loading trained model...
+2026-07-15 00:33:28,020 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 00:33:28,020 [INFO] Model loaded successfully.
+2026-07-15 00:33:28,046 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-15 00:33:28,046 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-15 00:33:28,060 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 00:33:28,753 [INFO] Loading trained model...
+2026-07-15 00:33:29,660 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 00:33:29,661 [INFO] Model loaded successfully.
+2026-07-15 00:33:29,672 [WARNING]  * Debugger is active!
+2026-07-15 00:33:29,676 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 00:33:31,972 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\_typing\\__init__.py', reloading
+2026-07-15 00:33:32,288 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 00:33:33,688 [INFO] Loading trained model...
+2026-07-15 00:33:34,862 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 00:33:34,862 [INFO] Model loaded successfully.
+2026-07-15 00:33:34,873 [WARNING]  * Debugger is active!
+2026-07-15 00:33:34,875 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 00:45:45,336 [INFO]  * Detected change in 'd:\\ml model\\house price pred\\src\\create_notebook.py', reloading
+2026-07-15 00:45:45,826 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 00:45:46,906 [INFO] Loading trained model...
+2026-07-15 00:45:48,246 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 00:45:48,246 [INFO] Model loaded successfully.
+2026-07-15 00:45:48,260 [WARNING]  * Debugger is active!
+2026-07-15 00:45:48,264 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 01:45:56,308 [INFO]  * Detected change in 'd:\\ml model\\house price pred\\src\\create_notebook.py', reloading
+2026-07-15 01:45:56,704 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 01:46:01,246 [INFO] Loading trained model...
+2026-07-15 01:46:12,442 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 01:46:12,443 [INFO] Model loaded successfully.
+2026-07-15 01:46:12,472 [WARNING]  * Debugger is active!
+2026-07-15 01:46:12,479 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 02:36:47,712 [INFO] Loading trained model...
+2026-07-15 02:36:48,753 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 02:36:48,753 [INFO] Model loaded successfully.
+2026-07-15 02:36:48,794 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-15 02:36:48,794 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-15 02:36:48,810 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 02:36:49,576 [INFO] Loading trained model...
+2026-07-15 02:36:50,739 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 02:36:50,739 [INFO] Model loaded successfully.
+2026-07-15 02:36:50,755 [WARNING]  * Debugger is active!
+2026-07-15 02:36:50,760 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 02:38:47,696 [INFO] 127.0.0.1 - - [15/Jul/2026 02:38:47] "GET / HTTP/1.1" 200 -
+2026-07-15 02:38:48,013 [INFO] 127.0.0.1 - - [15/Jul/2026 02:38:48] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 02:38:48,045 [INFO] 127.0.0.1 - - [15/Jul/2026 02:38:48] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-15 02:39:04,983 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:04] "GET /?State=California&City=Los+Angeles&Location=Urban&Distance+to+City+Center=4.5&Area+(sq+ft)=2200&Bedrooms=3&Bathrooms=2&Floors=2&Age+of+House=10&Parking+Spaces=2&Balcony=1&Garden+Area=300&Lot+Size=3500&Nearby+Schools+Rating=8&Crime+Rate=2.1&Population+Density=5500&Monthly+HOA+Fees=250&Property+Tax=1.3&Latitude=34.05&Longitude=-118.25&Property+Type=Villa&Furnishing+Status=Furnished&Facing+Direction=East&Condition=Excellent&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+AC&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-15 02:39:05,026 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:05] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 02:39:05,029 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:05] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-15 02:39:07,333 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:07] "GET /?State=California&City=Los+Angeles&Location=Urban&Distance+to+City+Center=4.5&Area+(sq+ft)=2200&Bedrooms=3&Bathrooms=2&Floors=2&Age+of+House=10&Parking+Spaces=2&Balcony=1&Garden+Area=300&Lot+Size=3500&Nearby+Schools+Rating=8&Crime+Rate=2.1&Population+Density=5500&Monthly+HOA+Fees=250&Property+Tax=1.3&Latitude=34.05&Longitude=-118.25&Property+Type=Villa&Furnishing+Status=Furnished&Facing+Direction=East&Condition=Excellent&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+AC&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-15 02:39:07,371 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:07] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 02:39:07,375 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:07] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-15 02:39:27,177 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:27] "GET /?State=Texas&City=Houston&Location=Urban&Distance+to+City+Center=4.5&Area+(sq+ft)=2199&Bedrooms=3&Bathrooms=2&Floors=2&Age+of+House=10&Parking+Spaces=2&Balcony=0&Garden+Area=300&Lot+Size=3500&Nearby+Schools+Rating=8&Crime+Rate=2.1&Population+Density=5500&Monthly+HOA+Fees=250&Property+Tax=1.3&Latitude=34.05&Longitude=-118.25&Property+Type=Villa&Furnishing+Status=Furnished&Facing+Direction=East&Condition=Excellent&Construction+Quality=High&Heating+Type=Gas&Cooling+Type=Central+AC&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Gym=on&Clubhouse=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-15 02:39:27,218 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:27] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 02:39:27,218 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:27] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-15 02:39:32,094 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:32] "GET /?State=California&City=Los+Angeles&Location=Urban&Distance+to+City+Center=4.5&Area+(sq+ft)=2200&Bedrooms=3&Bathrooms=2&Floors=2&Age+of+House=10&Parking+Spaces=2&Balcony=1&Garden+Area=300&Lot+Size=3500&Nearby+Schools+Rating=8&Crime+Rate=2.1&Population+Density=5500&Monthly+HOA+Fees=250&Property+Tax=1.3&Latitude=34.05&Longitude=-118.25&Property+Type=Villa&Furnishing+Status=Furnished&Facing+Direction=East&Condition=Excellent&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+AC&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-15 02:39:32,150 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:32] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 02:39:32,151 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:32] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-15 02:39:37,051 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-15 02:39:37,126 [INFO] 127.0.0.1 - - [15/Jul/2026 02:39:37] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-07-15 02:43:45,564 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\src\\create_notebook.py', reloading
+2026-07-15 02:43:45,886 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 02:43:47,032 [INFO] Loading trained model...
+2026-07-15 02:43:48,046 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 02:43:48,046 [INFO] Model loaded successfully.
+2026-07-15 02:43:48,058 [WARNING]  * Debugger is active!
+2026-07-15 02:43:48,062 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 02:46:14,213 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\main.py', reloading
+2026-07-15 02:46:14,418 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 02:46:15,241 [INFO] Loading trained model...
+2026-07-15 02:46:16,275 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 02:46:16,275 [INFO] Model loaded successfully.
+2026-07-15 02:46:16,285 [WARNING]  * Debugger is active!
+2026-07-15 02:46:16,290 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 02:46:20,306 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\numpy\\_typing\\__init__.py', reloading
+2026-07-15 02:46:20,543 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 02:46:22,037 [INFO] Loading trained model...
+2026-07-15 02:46:23,311 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 02:46:23,311 [INFO] Model loaded successfully.
+2026-07-15 02:46:23,324 [WARNING]  * Debugger is active!
+2026-07-15 02:46:23,326 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 02:48:14,723 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\src\\train_model.py', reloading
+2026-07-15 02:48:15,078 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 02:48:15,797 [INFO] Loading trained model...
+2026-07-15 02:48:16,762 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 02:48:16,762 [INFO] Model loaded successfully.
+2026-07-15 02:48:16,774 [WARNING]  * Debugger is active!
+2026-07-15 02:48:16,778 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 02:50:03,187 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\src\\feature_engineering.py', reloading
+2026-07-15 02:50:03,560 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 02:50:04,332 [INFO] Loading trained model...
+2026-07-15 02:50:05,311 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 02:50:05,311 [INFO] Model loaded successfully.
+2026-07-15 02:50:05,323 [WARNING]  * Debugger is active!
+2026-07-15 02:50:05,326 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 02:50:17,796 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\code1.py', reloading
+2026-07-15 02:50:18,154 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 02:50:19,282 [INFO] Loading trained model...
+2026-07-15 02:50:20,437 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-15 02:50:20,437 [INFO] Model loaded successfully.
+2026-07-15 02:50:20,449 [WARNING]  * Debugger is active!
+2026-07-15 02:50:20,453 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 02:50:40,800 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-15 02:50:40,800 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-15 02:50:40,809 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 02:50:41,668 [WARNING]  * Debugger is active!
+2026-07-15 02:50:41,669 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 02:56:58,262 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\main.py', reloading
+2026-07-15 02:56:58,558 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 02:56:59,465 [WARNING]  * Debugger is active!
+2026-07-15 02:56:59,477 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 03:00:12,687 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\src\\train_model.py', reloading
+2026-07-15 03:00:12,915 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 03:00:13,795 [WARNING]  * Debugger is active!
+2026-07-15 03:00:13,795 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 03:00:16,646 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\src\\predict.py', reloading
+2026-07-15 03:00:16,880 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 03:00:17,681 [WARNING]  * Debugger is active!
+2026-07-15 03:00:17,681 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 03:00:21,277 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\app_flask.py', reloading
+2026-07-15 03:00:21,455 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 03:00:22,353 [WARNING]  * Debugger is active!
+2026-07-15 03:00:22,359 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 03:00:42,607 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pyparsing\\core.py', reloading
+2026-07-15 03:00:42,798 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 03:00:43,664 [WARNING]  * Debugger is active!
+2026-07-15 03:00:43,664 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 03:00:45,976 [INFO] Loaded processed splits successfully.
+2026-07-15 03:00:45,980 [INFO] Starting model training and evaluation loop...
+2026-07-15 03:00:45,980 [INFO] Training base model: Linear Regression
+2026-07-15 03:00:45,980 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-15 03:00:50,554 [INFO] Linear Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-15 03:00:50,556 [INFO] Training base model: Ridge Regression
+2026-07-15 03:00:50,556 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-15 03:00:50,701 [INFO] Saved artifact to D:\ml model\house price pred\models\ridge_regression_pipeline.joblib
+2026-07-15 03:00:54,522 [INFO] Ridge Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-15 03:00:54,522 [INFO] Training base model: Lasso Regression
+2026-07-15 03:00:54,524 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-15 03:00:55,184 [INFO]  * Detected change in 'C:\\Users\\Astha shukla\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\sklearn\\linear_model\\_coordinate_descent.py', reloading
+2026-07-15 03:00:55,384 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-15 03:00:57,250 [WARNING]  * Debugger is active!
+2026-07-15 03:00:57,255 [INFO]  * Debugger PIN: 552-471-575
+2026-07-15 03:00:59,228 [INFO] Lasso Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-15 03:00:59,228 [INFO] Training base model: ElasticNet
+2026-07-15 03:00:59,228 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-15 03:00:59,652 [INFO] ElasticNet -> R2: 0.7533 | CV Mean R2: 0.7522
+2026-07-15 03:00:59,652 [INFO] Training base model: Decision Tree
+2026-07-15 03:00:59,652 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-15 03:01:00,253 [INFO] Decision Tree -> R2: 0.6916 | CV Mean R2: 0.6860
+2026-07-15 03:01:00,253 [INFO] Training base model: Random Forest
+2026-07-15 03:01:00,254 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-15 03:01:01,590 [INFO] Saved artifact to D:\ml model\house price pred\models\random_forest_pipeline.joblib
+2026-07-15 03:01:09,051 [INFO] Random Forest -> R2: 0.8648 | CV Mean R2: 0.8626
+2026-07-15 03:01:09,051 [INFO] Training base model: Extra Trees
+2026-07-15 03:01:09,053 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:53:14,602 [INFO] Loading raw data from d:\ml model\house price pred\data\raw\house_prices.csv
+2026-07-16 15:53:14,680 [INFO] Dataset loaded with shape: (5050, 44)
+2026-07-16 15:53:14,713 [INFO] Shape of dataset: (5050, 44)
+2026-07-16 15:53:14,714 [INFO] Number of duplicate rows: 49
+2026-07-16 15:53:14,714 [INFO] Columns with missing values: {'Age of House': 106, 'Distance to City Center': 94, 'Nearby Schools Rating': 108, 'Monthly HOA Fees': 99, 'Furnishing Status': 125, 'Condition': 102, 'Heating Type': 230, 'Cooling Type': 257}
+2026-07-16 15:53:14,714 [INFO] Starting data cleaning...
+2026-07-16 15:53:14,745 [INFO] Removed 49 duplicate rows. New shape: (5001, 44)
+2026-07-16 15:53:14,746 [INFO] Found 2 houses with invalid Area (<= 0). Setting them to NaN.
+2026-07-16 15:53:14,748 [INFO] Found 2 houses with invalid Age (< 0). Setting them to NaN.
+2026-07-16 15:53:14,754 [INFO] Detected 12 outliers in 'Price' using IQR. Bounds: [359540.98, 1947837.06]
+2026-07-16 15:53:14,755 [INFO] Dropping 12 outlier rows from 'Price'.
+2026-07-16 15:53:14,763 [INFO] Detected 17 outliers in 'Area (sq ft)' using IQR. Bounds: [100.25, 4290.25]
+2026-07-16 15:53:14,764 [INFO] Capping outliers in 'Area (sq ft)' to bounds.
+2026-07-16 15:53:14,765 [INFO] Splitting data into train (80%) and test (20%) sets.
+2026-07-16 15:53:14,869 [INFO] Saved train and test sets to data/processed/
+2026-07-16 15:53:14,869 [INFO] Data preprocessing completed successfully.
+2026-07-16 15:53:19,954 [INFO] Cache miss: Loading model 'Tuned XGBoost (Best)' (best_model_pipeline.joblib)...
+2026-07-16 15:53:22,751 [INFO] Loaded artifact from d:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 15:53:22,751 [INFO] Model pipeline cached successfully.
+2026-07-16 15:53:22,825 [INFO] Cache miss: Loading model 'Ridge Regression' (ridge_regression_pipeline.joblib)...
+2026-07-16 15:53:22,837 [INFO] Loaded artifact from d:\ml model\house price pred\models\ridge_regression_pipeline.joblib
+2026-07-16 15:53:22,837 [INFO] Model pipeline cached successfully.
+2026-07-16 15:53:22,870 [INFO] Cache miss: Loading model 'Random Forest' (random_forest_pipeline.joblib)...
+2026-07-16 15:53:23,490 [INFO] Loaded artifact from d:\ml model\house price pred\models\random_forest_pipeline.joblib
+2026-07-16 15:53:23,490 [INFO] Model pipeline cached successfully.
+2026-07-16 15:53:23,534 [INFO] Cache miss: Loading model 'Support Vector Regressor (SVR)' (svr_pipeline.joblib)...
+2026-07-16 15:55:35,585 [INFO] Loaded processed splits successfully.
+2026-07-16 15:55:35,585 [INFO] Starting model training and evaluation loop...
+2026-07-16 15:55:35,586 [INFO] Training base model: Linear Regression
+2026-07-16 15:55:35,586 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:55:41,333 [INFO] Linear Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-16 15:55:41,334 [INFO] Training base model: Ridge Regression
+2026-07-16 15:55:41,334 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:55:41,518 [INFO] Saved artifact to D:\ml model\house price pred\models\ridge_regression_pipeline.joblib
+2026-07-16 15:55:47,101 [INFO] Ridge Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-16 15:55:47,101 [INFO] Training base model: Lasso Regression
+2026-07-16 15:55:47,102 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:55:53,354 [INFO] Lasso Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-16 15:55:53,354 [INFO] Training base model: ElasticNet
+2026-07-16 15:55:53,354 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:55:53,920 [INFO] ElasticNet -> R2: 0.7533 | CV Mean R2: 0.7522
+2026-07-16 15:55:53,920 [INFO] Training base model: Decision Tree
+2026-07-16 15:55:53,921 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:55:54,793 [INFO] Decision Tree -> R2: 0.6916 | CV Mean R2: 0.6860
+2026-07-16 15:55:54,793 [INFO] Training base model: Random Forest
+2026-07-16 15:55:54,793 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:55:56,884 [INFO] Saved artifact to D:\ml model\house price pred\models\random_forest_pipeline.joblib
+2026-07-16 15:56:04,211 [INFO] Random Forest -> R2: 0.8648 | CV Mean R2: 0.8626
+2026-07-16 15:56:04,212 [INFO] Training base model: Extra Trees
+2026-07-16 15:56:04,212 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:56:14,237 [INFO] Extra Trees -> R2: 0.8928 | CV Mean R2: 0.8858
+2026-07-16 15:56:14,237 [INFO] Training base model: Gradient Boosting
+2026-07-16 15:56:14,237 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:56:21,781 [INFO] Gradient Boosting -> R2: 0.9148 | CV Mean R2: 0.9173
+2026-07-16 15:56:21,781 [INFO] Training base model: AdaBoost
+2026-07-16 15:56:21,781 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:56:25,681 [INFO] AdaBoost -> R2: 0.7675 | CV Mean R2: 0.7782
+2026-07-16 15:56:25,682 [INFO] Training base model: XGBoost
+2026-07-16 15:56:25,682 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:56:26,147 [INFO] Saved artifact to D:\ml model\house price pred\models\xgboost_pipeline.joblib
+2026-07-16 15:56:27,651 [INFO] XGBoost -> R2: 0.9340 | CV Mean R2: 0.9236
+2026-07-16 15:56:27,651 [INFO] Training base model: SVR
+2026-07-16 15:56:27,652 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:56:28,989 [INFO] Saved artifact to D:\ml model\house price pred\models\svr_pipeline.joblib
+2026-07-16 15:56:33,084 [INFO] SVR -> R2: -0.0020 | CV Mean R2: -0.0013
+2026-07-16 15:56:33,085 [INFO] Training base model: K-Neighbors
+2026-07-16 15:56:33,085 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:56:36,563 [INFO] K-Neighbors -> R2: 0.6392 | CV Mean R2: 0.6466
+2026-07-16 15:56:36,563 [INFO] Training base model: LightGBM
+2026-07-16 15:56:36,564 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:56:39,834 [INFO] LightGBM -> R2: 0.9409 | CV Mean R2: 0.9406
+2026-07-16 15:56:39,849 [INFO] 
+Model Comparison Results:
+              MAE           MSE           RMSE        R2  Adjusted_R2              Model  CV_R2_Mean  CV_R2_Std
+0    28730.189293  1.282551e+09   35812.718903  0.983011     0.982529   Ridge Regression    0.982975   0.000524
+1    28716.895175  1.282692e+09   35814.689445  0.983009     0.982527   Lasso Regression    0.982994   0.000523
+2    28723.767239  1.283352e+09   35823.898394  0.983000     0.982518  Linear Regression    0.982983   0.000522
+3    53530.924349  4.457994e+09   66768.211417  0.940948     0.939274           LightGBM    0.940592   0.001796
+4    56092.492333  4.986192e+09   70612.975175  0.933952     0.932079            XGBoost    0.923576   0.004773
+5    65823.975680  6.433677e+09   80210.206311  0.914778     0.912362  Gradient Boosting    0.917316   0.004158
+6    71417.321561  8.092370e+09   89957.600000  0.892807     0.889768        Extra Trees    0.885831   0.002664
+7    80865.889563  1.020387e+10  101014.191101  0.864837     0.861005      Random Forest    0.862573   0.003305
+8   108387.016789  1.754868e+10  132471.422470  0.767546     0.760956           AdaBoost    0.778164   0.007501
+9   109609.879897  1.862707e+10  136481.022760  0.753261     0.746266         ElasticNet    0.752213   0.007671
+10  119908.216804  2.328530e+10  152595.232552  0.691557     0.682813      Decision Tree    0.686039   0.010572
+11  129644.813657  2.723778e+10  165038.727977  0.639202     0.628973        K-Neighbors    0.646632   0.008141
+12  222707.599359  7.564343e+10  275033.515794 -0.001991    -0.030398                SVR   -0.001342   0.001434
+2026-07-16 15:56:39,883 [INFO] Best base model selected for tuning: Ridge Regression
+2026-07-16 15:56:39,883 [INFO] Performing hyperparameter tuning for XGBoost...
+2026-07-16 15:56:39,884 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 15:57:08,345 [INFO] Hyperparameter tuning completed. Best R2 score: 0.9551
+2026-07-16 15:57:08,345 [INFO] Best parameters: {'model__subsample': 0.6, 'model__n_estimators': 200, 'model__max_depth': 3, 'model__learning_rate': 0.1, 'model__colsample_bytree': 0.6}
+2026-07-16 15:57:10,302 [INFO] Saved residual plot to D:\ml model\house price pred\data\reports\residuals_plot.png
+2026-07-16 15:57:10,647 [INFO] Saved predictions vs actual plot to D:\ml model\house price pred\data\reports\predictions_vs_actual.png
+2026-07-16 15:57:11,152 [INFO] Saved feature importance plot to D:\ml model\house price pred\data\reports\feature_importance.png
+2026-07-16 15:57:11,163 [INFO] Calculating permutation importance (this might take a few moments)...
+2026-07-16 15:57:15,328 [INFO] Saved permutation importance plot to D:\ml model\house price pred\data\reports\permutation_importance.png
+2026-07-16 15:57:15,336 [INFO] Generating learning curve...
+2026-07-16 15:57:17,370 [INFO] Saved learning curve plot to D:\ml model\house price pred\data\reports\learning_curve.png
+2026-07-16 15:57:17,390 [INFO] Saved artifact to D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 15:57:17,390 [INFO] Training pipeline completed successfully. Best model pipeline saved.
+2026-07-16 15:57:17,393 [INFO] Final Tuned XGBoost Test Metrics:
+2026-07-16 15:57:17,393 [INFO]   MAE: 48243.0801
+2026-07-16 15:57:17,393 [INFO]   MSE: 3612612585.1568
+2026-07-16 15:57:17,393 [INFO]   RMSE: 60105.0130
+2026-07-16 15:57:17,393 [INFO]   R2: 0.9521
+2026-07-16 15:57:17,393 [INFO]   Adjusted_R2: 0.9500
+2026-07-16 15:57:26,359 [INFO] Loading trained model: best_model_pipeline.joblib
+2026-07-16 15:57:27,371 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 15:57:27,372 [INFO] Model loaded successfully.
+2026-07-16 15:57:27,413 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-16 15:57:27,413 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-16 15:57:27,427 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-16 15:57:28,137 [INFO] Loading trained model: best_model_pipeline.joblib
+2026-07-16 15:57:29,509 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 15:57:29,510 [INFO] Model loaded successfully.
+2026-07-16 15:57:29,522 [WARNING]  * Debugger is active!
+2026-07-16 15:57:29,526 [INFO]  * Debugger PIN: 953-494-963
+2026-07-16 15:59:22,573 [INFO] Loading trained model: best_model_pipeline.joblib
+2026-07-16 15:59:23,495 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 15:59:23,497 [INFO] Model loaded successfully.
+2026-07-16 15:59:23,515 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-16 15:59:23,516 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-16 15:59:23,523 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-16 15:59:24,174 [INFO] Loading trained model: best_model_pipeline.joblib
+2026-07-16 15:59:25,064 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 15:59:25,064 [INFO] Model loaded successfully.
+2026-07-16 15:59:25,074 [WARNING]  * Debugger is active!
+2026-07-16 15:59:25,077 [INFO]  * Debugger PIN: 953-494-963
+2026-07-16 15:59:51,434 [INFO] 127.0.0.1 - - [16/Jul/2026 15:59:51] "GET / HTTP/1.1" 200 -
+2026-07-16 15:59:51,486 [INFO] 127.0.0.1 - - [16/Jul/2026 15:59:51] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 15:59:51,590 [INFO] 127.0.0.1 - - [16/Jul/2026 15:59:51] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 15:59:51,663 [INFO] 127.0.0.1 - - [16/Jul/2026 15:59:51] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 16:00:08,449 [INFO] 127.0.0.1 - - [16/Jul/2026 16:00:08] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 16:00:11,352 [INFO] 127.0.0.1 - - [16/Jul/2026 16:00:11] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 16:00:11,604 [INFO] 127.0.0.1 - - [16/Jul/2026 16:00:11] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 16:01:52,900 [INFO] Loading trained model: best_model_pipeline.joblib
+2026-07-16 16:01:53,920 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 16:01:53,920 [INFO] Model loaded successfully.
+2026-07-16 16:01:53,949 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-16 16:01:53,949 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-16 16:01:53,964 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-16 16:01:54,755 [INFO] Loading trained model: best_model_pipeline.joblib
+2026-07-16 16:01:55,797 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 16:01:55,798 [INFO] Model loaded successfully.
+2026-07-16 16:01:55,809 [WARNING]  * Debugger is active!
+2026-07-16 16:01:55,815 [INFO]  * Debugger PIN: 953-494-963
+2026-07-16 16:02:17,847 [INFO] 127.0.0.1 - - [16/Jul/2026 16:02:17] "GET / HTTP/1.1" 200 -
+2026-07-16 16:02:17,887 [INFO] 127.0.0.1 - - [16/Jul/2026 16:02:17] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:02:18,043 [INFO] 127.0.0.1 - - [16/Jul/2026 16:02:18] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-16 16:02:31,883 [INFO] 127.0.0.1 - - [16/Jul/2026 16:02:31] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 16:02:32,587 [INFO] 127.0.0.1 - - [16/Jul/2026 16:02:32] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 16:02:32,774 [INFO] 127.0.0.1 - - [16/Jul/2026 16:02:32] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 16:02:32,950 [INFO] 127.0.0.1 - - [16/Jul/2026 16:02:32] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 16:03:49,716 [INFO] Loading trained model: best_model_pipeline.joblib
+2026-07-16 16:03:50,914 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 16:03:50,914 [INFO] Model loaded successfully.
+2026-07-16 16:03:50,943 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-16 16:03:50,945 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-16 16:03:50,960 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-16 16:03:51,818 [INFO] Loading trained model: best_model_pipeline.joblib
+2026-07-16 16:03:52,727 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 16:03:52,729 [INFO] Model loaded successfully.
+2026-07-16 16:03:52,741 [WARNING]  * Debugger is active!
+2026-07-16 16:03:52,745 [INFO]  * Debugger PIN: 953-494-963
+2026-07-16 16:04:46,990 [INFO] 127.0.0.1 - - [16/Jul/2026 16:04:46] "GET / HTTP/1.1" 200 -
+2026-07-16 16:04:47,005 [INFO] 127.0.0.1 - - [16/Jul/2026 16:04:47] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:04:47,165 [INFO] 127.0.0.1 - - [16/Jul/2026 16:04:47] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-16 16:04:53,199 [INFO] 127.0.0.1 - - [16/Jul/2026 16:04:53] "GET / HTTP/1.1" 200 -
+2026-07-16 16:04:53,259 [INFO] 127.0.0.1 - - [16/Jul/2026 16:04:53] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:04:53,264 [INFO] 127.0.0.1 - - [16/Jul/2026 16:04:53] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-16 16:05:03,120 [INFO] 127.0.0.1 - - [16/Jul/2026 16:05:03] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 16:05:34,680 [INFO]  * Detected change in 'D:\\ml model\\house price pred\\app.py', reloading
+2026-07-16 16:05:35,025 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-16 16:05:35,893 [WARNING]  * Debugger is active!
+2026-07-16 16:05:35,895 [INFO]  * Debugger PIN: 953-494-963
+2026-07-16 16:07:57,012 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-16 16:07:57,014 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-16 16:07:57,025 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-16 16:07:57,776 [WARNING]  * Debugger is active!
+2026-07-16 16:07:57,776 [INFO]  * Debugger PIN: 953-494-963
+2026-07-16 16:08:38,230 [INFO] 127.0.0.1 - - [16/Jul/2026 16:08:38] "GET / HTTP/1.1" 200 -
+2026-07-16 16:08:38,245 [INFO] 127.0.0.1 - - [16/Jul/2026 16:08:38] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:08:38,410 [INFO] 127.0.0.1 - - [16/Jul/2026 16:08:38] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-16 16:08:44,357 [INFO] 127.0.0.1 - - [16/Jul/2026 16:08:44] "GET / HTTP/1.1" 200 -
+2026-07-16 16:08:44,388 [INFO] 127.0.0.1 - - [16/Jul/2026 16:08:44] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:08:44,392 [INFO] 127.0.0.1 - - [16/Jul/2026 16:08:44] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 16:08:44,537 [INFO] 127.0.0.1 - - [16/Jul/2026 16:08:44] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 16:09:03,782 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:03] "GET / HTTP/1.1" 200 -
+2026-07-16 16:09:03,819 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:03] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:09:03,821 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:03] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 16:09:03,998 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:03] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 16:09:05,212 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:05] "GET / HTTP/1.1" 200 -
+2026-07-16 16:09:05,242 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:05] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:09:05,242 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:05] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 16:09:05,379 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:05] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 16:09:06,953 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:06] "GET / HTTP/1.1" 200 -
+2026-07-16 16:09:06,986 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:06] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:09:06,991 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:06] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 16:09:07,090 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:07] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 16:09:16,767 [INFO] API prediction request received for property configuration: None
+2026-07-16 16:09:16,769 [INFO] Cache miss: Loading model 'Tuned XGBoost (Best)' (best_model_pipeline.joblib)...
+2026-07-16 16:09:19,501 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 16:09:19,501 [INFO] Model pipeline cached successfully.
+2026-07-16 16:09:19,626 [ERROR] Inference error in API endpoint: columns are missing: {'Property Type', 'Garden Area', 'Lot Size', 'Location', 'Floors', 'City', 'State'}
+2026-07-16 16:09:19,626 [INFO] 127.0.0.1 - - [16/Jul/2026 16:09:19] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 16:11:00,174 [INFO] 127.0.0.1 - - [16/Jul/2026 16:11:00] "GET / HTTP/1.1" 200 -
+2026-07-16 16:11:00,191 [INFO] 127.0.0.1 - - [16/Jul/2026 16:11:00] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:11:00,198 [INFO] 127.0.0.1 - - [16/Jul/2026 16:11:00] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-16 16:11:03,313 [INFO] 127.0.0.1 - - [16/Jul/2026 16:11:03] "GET / HTTP/1.1" 200 -
+2026-07-16 16:11:03,344 [INFO] 127.0.0.1 - - [16/Jul/2026 16:11:03] "[33mGET /static/css/style.css HTTP/1.1[0m" 404 -
+2026-07-16 16:11:03,344 [INFO] 127.0.0.1 - - [16/Jul/2026 16:11:03] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 16:11:03,454 [INFO] 127.0.0.1 - - [16/Jul/2026 16:11:03] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 16:11:16,312 [INFO] API prediction request received for property configuration: Single Family
+2026-07-16 16:11:16,367 [INFO] 127.0.0.1 - - [16/Jul/2026 16:11:16] "POST /predict HTTP/1.1" 200 -
+2026-07-16 16:54:12,587 [INFO] Generating synthetic house price dataset...
+2026-07-16 16:54:12,589 [INFO] Generating synthetic house price dataset...
+2026-07-16 16:54:13,778 [INFO] Dataset generated and saved successfully to d:\ml model\house price pred\data\raw\house_prices.csv. Shape: (5050, 44)
+2026-07-16 16:54:13,783 [INFO] Dataset generated and saved successfully to d:\ml model\house price pred\data\raw\house_prices.csv. Shape: (5050, 44)
+2026-07-16 23:14:38,521 [INFO] Generating synthetic house price dataset...
+2026-07-16 23:14:38,834 [INFO] Dataset generated and saved successfully to d:\ml model\house price pred\data\raw\house_prices.csv. Shape: (5050, 44)
+2026-07-16 23:14:49,446 [INFO] Loading raw data from d:\ml model\house price pred\data\raw\house_prices.csv
+2026-07-16 23:14:49,492 [INFO] Dataset loaded with shape: (5050, 44)
+2026-07-16 23:14:49,529 [INFO] Shape of dataset: (5050, 44)
+2026-07-16 23:14:49,530 [INFO] Number of duplicate rows: 49
+2026-07-16 23:14:49,530 [INFO] Columns with missing values: {'Age of House': 106, 'Distance to City Center': 94, 'Nearby Schools Rating': 108, 'Monthly HOA Fees': 99, 'Furnishing Status': 125, 'Condition': 102, 'Heating Type': 230, 'Cooling Type': 257}
+2026-07-16 23:14:49,531 [INFO] Starting data cleaning...
+2026-07-16 23:14:49,545 [INFO] Removed 49 duplicate rows. New shape: (5001, 44)
+2026-07-16 23:14:49,545 [INFO] Found 2 houses with invalid Area (<= 0). Setting them to NaN.
+2026-07-16 23:14:49,545 [INFO] Found 2 houses with invalid Age (< 0). Setting them to NaN.
+2026-07-16 23:14:49,559 [INFO] Detected 12 outliers in 'Price' using IQR. Bounds: [359540.98, 1947837.06]
+2026-07-16 23:14:49,559 [INFO] Dropping 12 outlier rows from 'Price'.
+2026-07-16 23:14:49,568 [INFO] Detected 17 outliers in 'Area (sq ft)' using IQR. Bounds: [100.25, 4290.25]
+2026-07-16 23:14:49,568 [INFO] Capping outliers in 'Area (sq ft)' to bounds.
+2026-07-16 23:14:49,568 [INFO] Splitting data into train (80%) and test (20%) sets.
+2026-07-16 23:14:49,648 [INFO] Saved train and test sets to data/processed/
+2026-07-16 23:14:49,648 [INFO] Data preprocessing completed successfully.
+2026-07-16 23:26:45,013 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-16 23:26:45,013 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-16 23:26:45,030 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-16 23:26:45,834 [WARNING]  * Debugger is active!
+2026-07-16 23:26:45,843 [INFO]  * Debugger PIN: 543-699-251
+2026-07-16 23:28:58,478 [INFO] Generating synthetic house price dataset...
+2026-07-16 23:28:58,729 [INFO] Dataset generated and saved successfully to D:\ml model\house price pred\data\raw\house_prices.csv. Shape: (5050, 44)
+2026-07-16 23:29:36,206 [INFO] Loaded processed splits successfully.
+2026-07-16 23:29:36,207 [INFO] Starting model training and evaluation loop...
+2026-07-16 23:29:36,207 [INFO] Training base model: Linear Regression
+2026-07-16 23:29:36,207 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:29:40,533 [INFO] Linear Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-16 23:29:40,533 [INFO] Training base model: Ridge Regression
+2026-07-16 23:29:40,533 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:29:40,636 [INFO] Saved artifact to D:\ml model\house price pred\models\ridge_regression_pipeline.joblib
+2026-07-16 23:29:44,572 [INFO] Ridge Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-16 23:29:44,572 [INFO] Training base model: Lasso Regression
+2026-07-16 23:29:44,572 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:29:48,570 [INFO] Lasso Regression -> R2: 0.9830 | CV Mean R2: 0.9830
+2026-07-16 23:29:48,570 [INFO] Training base model: ElasticNet
+2026-07-16 23:29:48,570 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:29:49,018 [INFO] ElasticNet -> R2: 0.7533 | CV Mean R2: 0.7522
+2026-07-16 23:29:49,019 [INFO] Training base model: Decision Tree
+2026-07-16 23:29:49,019 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:29:49,689 [INFO] Decision Tree -> R2: 0.6916 | CV Mean R2: 0.6860
+2026-07-16 23:29:49,689 [INFO] Training base model: Random Forest
+2026-07-16 23:29:49,689 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:29:51,353 [INFO] Saved artifact to D:\ml model\house price pred\models\random_forest_pipeline.joblib
+2026-07-16 23:29:57,806 [INFO] Random Forest -> R2: 0.8648 | CV Mean R2: 0.8626
+2026-07-16 23:29:57,806 [INFO] Training base model: Extra Trees
+2026-07-16 23:29:57,806 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:30:06,865 [INFO] Extra Trees -> R2: 0.8928 | CV Mean R2: 0.8858
+2026-07-16 23:30:06,865 [INFO] Training base model: Gradient Boosting
+2026-07-16 23:30:06,866 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:30:12,445 [INFO] Gradient Boosting -> R2: 0.9148 | CV Mean R2: 0.9173
+2026-07-16 23:30:12,445 [INFO] Training base model: AdaBoost
+2026-07-16 23:30:12,445 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:30:15,381 [INFO] AdaBoost -> R2: 0.7675 | CV Mean R2: 0.7782
+2026-07-16 23:30:15,381 [INFO] Training base model: XGBoost
+2026-07-16 23:30:15,381 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:30:15,779 [INFO] Saved artifact to D:\ml model\house price pred\models\xgboost_pipeline.joblib
+2026-07-16 23:30:17,137 [INFO] XGBoost -> R2: 0.9340 | CV Mean R2: 0.9236
+2026-07-16 23:30:17,137 [INFO] Training base model: SVR
+2026-07-16 23:30:17,137 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:30:18,121 [INFO] Saved artifact to D:\ml model\house price pred\models\svr_pipeline.joblib
+2026-07-16 23:30:20,815 [INFO] SVR -> R2: -0.0020 | CV Mean R2: -0.0013
+2026-07-16 23:30:20,815 [INFO] Training base model: K-Neighbors
+2026-07-16 23:30:20,815 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:30:23,824 [INFO] K-Neighbors -> R2: 0.6392 | CV Mean R2: 0.6466
+2026-07-16 23:30:23,824 [INFO] Training base model: LightGBM
+2026-07-16 23:30:23,824 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:30:26,547 [INFO] LightGBM -> R2: 0.9409 | CV Mean R2: 0.9406
+2026-07-16 23:30:26,567 [INFO] 
+Model Comparison Results:
+              MAE           MSE           RMSE        R2  Adjusted_R2              Model  CV_R2_Mean  CV_R2_Std
+0    28730.189293  1.282551e+09   35812.718903  0.983011     0.982529   Ridge Regression    0.982975   0.000524
+1    28716.895175  1.282692e+09   35814.689445  0.983009     0.982527   Lasso Regression    0.982994   0.000523
+2    28723.767239  1.283352e+09   35823.898394  0.983000     0.982518  Linear Regression    0.982983   0.000522
+3    53530.924349  4.457994e+09   66768.211417  0.940948     0.939274           LightGBM    0.940592   0.001796
+4    56092.492333  4.986192e+09   70612.975175  0.933952     0.932079            XGBoost    0.923576   0.004773
+5    65823.975680  6.433677e+09   80210.206311  0.914778     0.912362  Gradient Boosting    0.917316   0.004158
+6    71417.321561  8.092370e+09   89957.600000  0.892807     0.889768        Extra Trees    0.885831   0.002664
+7    80865.889563  1.020387e+10  101014.191101  0.864837     0.861005      Random Forest    0.862573   0.003305
+8   108387.016789  1.754868e+10  132471.422470  0.767546     0.760956           AdaBoost    0.778164   0.007501
+9   109609.879897  1.862707e+10  136481.022760  0.753261     0.746266         ElasticNet    0.752213   0.007671
+10  119908.216804  2.328530e+10  152595.232552  0.691557     0.682813      Decision Tree    0.686039   0.010572
+11  129644.813657  2.723778e+10  165038.727977  0.639202     0.628973        K-Neighbors    0.646632   0.008141
+12  222707.599359  7.564343e+10  275033.515794 -0.001991    -0.030398                SVR   -0.001342   0.001434
+2026-07-16 23:30:26,598 [INFO] Best base model selected for tuning: Ridge Regression
+2026-07-16 23:30:26,598 [INFO] Performing hyperparameter tuning for XGBoost...
+2026-07-16 23:30:26,598 [INFO] Building preprocessing pipeline with scaling method: standard
+2026-07-16 23:30:53,414 [INFO] Hyperparameter tuning completed. Best R2 score: 0.9551
+2026-07-16 23:30:53,414 [INFO] Best parameters: {'model__subsample': 0.6, 'model__n_estimators': 200, 'model__max_depth': 3, 'model__learning_rate': 0.1, 'model__colsample_bytree': 0.6}
+2026-07-16 23:30:54,813 [INFO] Saved residual plot to D:\ml model\house price pred\data\reports\residuals_plot.png
+2026-07-16 23:30:55,162 [INFO] Saved predictions vs actual plot to D:\ml model\house price pred\data\reports\predictions_vs_actual.png
+2026-07-16 23:30:55,621 [INFO] Saved feature importance plot to D:\ml model\house price pred\data\reports\feature_importance.png
+2026-07-16 23:30:55,642 [INFO] Calculating permutation importance (this might take a few moments)...
+2026-07-16 23:30:59,480 [INFO] Saved permutation importance plot to D:\ml model\house price pred\data\reports\permutation_importance.png
+2026-07-16 23:30:59,488 [INFO] Generating learning curve...
+2026-07-16 23:31:01,301 [INFO] Saved learning curve plot to D:\ml model\house price pred\data\reports\learning_curve.png
+2026-07-16 23:31:01,317 [INFO] Saved artifact to D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 23:31:01,317 [INFO] Training pipeline completed successfully. Best model pipeline saved.
+2026-07-16 23:31:01,320 [INFO] Final Tuned XGBoost Test Metrics:
+2026-07-16 23:31:01,321 [INFO]   MAE: 48243.0801
+2026-07-16 23:31:01,321 [INFO]   MSE: 3612612585.1568
+2026-07-16 23:31:01,321 [INFO]   RMSE: 60105.0130
+2026-07-16 23:31:01,321 [INFO]   R2: 0.9521
+2026-07-16 23:31:01,321 [INFO]   Adjusted_R2: 0.9500
+2026-07-16 23:31:14,189 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-16 23:31:14,191 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-16 23:31:14,201 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-16 23:31:15,007 [WARNING]  * Debugger is active!
+2026-07-16 23:31:15,009 [INFO]  * Debugger PIN: 543-699-251
+2026-07-16 23:33:27,494 [INFO] 127.0.0.1 - - [16/Jul/2026 23:33:27] "GET / HTTP/1.1" 200 -
+2026-07-16 23:33:27,797 [INFO] 127.0.0.1 - - [16/Jul/2026 23:33:27] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 23:33:27,797 [INFO] 127.0.0.1 - - [16/Jul/2026 23:33:27] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-16 23:33:28,277 [INFO] 127.0.0.1 - - [16/Jul/2026 23:33:28] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 23:33:37,698 [INFO] 127.0.0.1 - - [16/Jul/2026 23:33:37] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Distance+to+City+Center=4.5&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=3100&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Fully+Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+Air&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-16 23:33:37,734 [INFO] 127.0.0.1 - - [16/Jul/2026 23:33:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-16 23:33:37,737 [INFO] 127.0.0.1 - - [16/Jul/2026 23:33:37] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-16 23:34:01,617 [INFO] 127.0.0.1 - - [16/Jul/2026 23:34:01] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Distance+to+City+Center=4.5&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=3600&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Fully+Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+Air&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-16 23:34:01,653 [INFO] 127.0.0.1 - - [16/Jul/2026 23:34:01] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-16 23:34:01,657 [INFO] 127.0.0.1 - - [16/Jul/2026 23:34:01] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-16 23:34:17,848 [INFO] 127.0.0.1 - - [16/Jul/2026 23:34:17] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Distance+to+City+Center=4.5&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=2600&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Fully+Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+Air&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-16 23:34:17,897 [INFO] 127.0.0.1 - - [16/Jul/2026 23:34:17] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-16 23:34:17,900 [INFO] 127.0.0.1 - - [16/Jul/2026 23:34:17] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-16 23:35:10,479 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-16 23:35:10,484 [INFO] [33mPress CTRL+C to quit[0m
+2026-07-16 23:35:10,495 [INFO]  * Restarting with watchdog (windowsapi)
+2026-07-16 23:35:11,321 [WARNING]  * Debugger is active!
+2026-07-16 23:35:11,327 [INFO]  * Debugger PIN: 543-699-251
+2026-07-16 23:35:17,521 [INFO] API prediction request received for property configuration: Single Family
+2026-07-16 23:35:17,521 [INFO] Cache miss: Loading model 'Tuned XGBoost (Best)' (best_model_pipeline.joblib)...
+2026-07-16 23:35:21,245 [INFO] Loaded artifact from D:\ml model\house price pred\models\best_model_pipeline.joblib
+2026-07-16 23:35:21,245 [INFO] Model pipeline cached successfully.
+2026-07-16 23:35:21,395 [INFO] 127.0.0.1 - - [16/Jul/2026 23:35:21] "POST /predict HTTP/1.1" 200 -
+2026-07-16 23:36:37,626 [INFO] 127.0.0.1 - - [16/Jul/2026 23:36:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-16 23:36:37,696 [INFO] 127.0.0.1 - - [16/Jul/2026 23:36:37] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-07-16 23:39:40,817 [INFO] 127.0.0.1 - - [16/Jul/2026 23:39:40] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Distance+to+City+Center=4.5&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=2600&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Fully+Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+Air&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-16 23:39:40,853 [INFO] 127.0.0.1 - - [16/Jul/2026 23:39:40] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-16 23:39:40,853 [INFO] 127.0.0.1 - - [16/Jul/2026 23:39:40] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 23:39:46,605 [INFO] 127.0.0.1 - - [16/Jul/2026 23:39:46] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Distance+to+City+Center=4.5&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=2600&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Fully+Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+Air&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-16 23:39:46,638 [INFO] 127.0.0.1 - - [16/Jul/2026 23:39:46] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-16 23:39:46,649 [INFO] 127.0.0.1 - - [16/Jul/2026 23:39:46] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 23:39:46,853 [INFO] 127.0.0.1 - - [16/Jul/2026 23:39:46] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 23:39:53,089 [INFO] API prediction request received for property configuration: None
+2026-07-16 23:39:53,216 [ERROR] Inference error in API endpoint: columns are missing: {'Property Type', 'Lot Size', 'City', 'Floors', 'Location', 'State', 'Garden Area'}
+2026-07-16 23:39:53,216 [INFO] 127.0.0.1 - - [16/Jul/2026 23:39:53] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 23:50:05,161 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:05] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Distance+to+City+Center=4.5&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=2600&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Fully+Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+Air&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-16 23:50:05,215 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:05] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-16 23:50:05,218 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:05] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 23:50:05,362 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:05] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 23:50:08,687 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:08] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Distance+to+City+Center=4.5&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=2600&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Fully+Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+Air&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-16 23:50:08,737 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:08] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-16 23:50:08,737 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:08] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 23:50:08,885 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:08] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 23:50:25,713 [INFO] API prediction request received for property configuration: None
+2026-07-16 23:50:25,785 [ERROR] Inference error in API endpoint: columns are missing: {'Property Type', 'Lot Size', 'City', 'Floors', 'Location', 'State', 'Garden Area'}
+2026-07-16 23:50:25,785 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:25] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 23:50:26,996 [INFO] API prediction request received for property configuration: None
+2026-07-16 23:50:27,079 [ERROR] Inference error in API endpoint: columns are missing: {'Property Type', 'Lot Size', 'City', 'Floors', 'Location', 'State', 'Garden Area'}
+2026-07-16 23:50:27,081 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:27] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 23:50:27,683 [INFO] API prediction request received for property configuration: None
+2026-07-16 23:50:27,755 [ERROR] Inference error in API endpoint: columns are missing: {'Property Type', 'Lot Size', 'City', 'Floors', 'Location', 'State', 'Garden Area'}
+2026-07-16 23:50:27,764 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:27] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 23:50:28,225 [INFO] API prediction request received for property configuration: None
+2026-07-16 23:50:28,300 [ERROR] Inference error in API endpoint: columns are missing: {'Property Type', 'Lot Size', 'City', 'Floors', 'Location', 'State', 'Garden Area'}
+2026-07-16 23:50:28,302 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:28] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2026-07-16 23:50:31,639 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:31] "GET /?Area+(sq+ft)=2200&Lot+Size+(sq+ft)=3500&Bedrooms=3&Bathrooms=2&Parking+Spaces=2&Balcony=1&Garden+Area+(sq+ft)=300&Distance+to+City+Center=4.5&Age+of+House=10&Nearby+Schools+Rating=7&Crime+Rate=1.5&Population+Density=2600&Monthly+HOA+Fees=150&Property+Tax=3200&Latitude=34.0522&Longitude=-118.2437&Furnishing+Status=Fully+Furnished&Facing+Direction=East&Condition=Good&Construction+Quality=High&Heating+Type=Central&Cooling+Type=Central+Air&Garage+Availability=on&Nearby+Metro=on&CCTV=on&Security=on&Power+Backup=on&Water+Supply=on&Internet=on&Kids+Play+Area=on&Fire+Safety=on&Pet+Friendly=on HTTP/1.1" 200 -
+2026-07-16 23:50:31,682 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:31] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-16 23:50:31,683 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:31] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 23:50:31,856 [INFO] 127.0.0.1 - - [16/Jul/2026 23:50:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 23:51:13,283 [INFO] 127.0.0.1 - - [16/Jul/2026 23:51:13] "GET / HTTP/1.1" 200 -
+2026-07-16 23:51:13,304 [INFO] 127.0.0.1 - - [16/Jul/2026 23:51:13] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-07-16 23:51:13,307 [INFO] 127.0.0.1 - - [16/Jul/2026 23:51:13] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-07-16 23:51:20,669 [INFO] 127.0.0.1 - - [16/Jul/2026 23:51:20] "GET / HTTP/1.1" 200 -
+2026-07-16 23:51:20,708 [INFO] 127.0.0.1 - - [16/Jul/2026 23:51:20] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-16 23:51:20,710 [INFO] 127.0.0.1 - - [16/Jul/2026 23:51:20] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 23:51:20,914 [INFO] 127.0.0.1 - - [16/Jul/2026 23:51:20] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 23:52:31,277 [INFO] 127.0.0.1 - - [16/Jul/2026 23:52:31] "GET / HTTP/1.1" 200 -
+2026-07-16 23:52:31,335 [INFO] 127.0.0.1 - - [16/Jul/2026 23:52:31] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-07-16 23:52:31,338 [INFO] 127.0.0.1 - - [16/Jul/2026 23:52:31] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-07-16 23:52:31,505 [INFO] 127.0.0.1 - - [16/Jul/2026 23:52:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-16 23:52:43,751 [INFO] API prediction request received for property configuration: Single Family
+2026-07-16 23:52:43,866 [INFO] 127.0.0.1 - - [16/Jul/2026 23:52:43] "POST /predict HTTP/1.1" 200 -

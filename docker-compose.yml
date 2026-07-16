@@ -1,0 +1,15 @@
+services:
+  valuhouse-app:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+      # Exclude models and logs from syncing back if we want to isolate container runs
+      - /app/venv
+    environment:
+      - FLASK_ENV=development
+      - PORT=5000
